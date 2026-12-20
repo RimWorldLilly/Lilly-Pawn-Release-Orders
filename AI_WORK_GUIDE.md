@@ -31,7 +31,9 @@
   - 적대 Pawn은 바닐라 `CanBeArrestedBy`와 `CaptureUtility.TryGetBed`를 검사하고 `JobDefOf.Arrest`를 대기열에 추가한다.
   - 비적대 다운 Pawn은 바닐라 수동 구조 조건, `HealthAIUtility.CanRescueNow`, `RestUtility.FindBedFor`를 검사하고 `JobDefOf.Rescue`를 대기열에 추가한다.
   - 자유 정착민 중 조작 능력이 있고 다운되지 않은 Pawn만 작업자로 사용한다.
-  - 현재 작업을 강제로 중단하지 않도록 `TryTakeOrderedJob(..., JobTag.Misc, true)` 경로를 사용한다.
+  - 현재 작업 및 기존 대기열의 Rescue/Arrest 수가 적은 정착민부터 선택해 작업을 분산한다.
+  - `TryTakeOrderedJob(..., requestQueueing: true)`는 현재 작업이 idle이고 대기열이 이미 있으면 내부에서 기존 대기열을 지운다. 따라서 대기열이 비어 있을 때만 이 API를 사용하고, 기존 대기 작업이 있으면 `Job.TryMakePreToilReservations` 성공 후 `JobQueue.EnqueueLast`로 추가한다.
+  - 중복 확인은 현재 작업뿐 아니라 `Pawn_JobTracker.jobQueue`의 대기 작업도 검사한다.
 - `Source/Mod.cs`
   - 두 기능의 독립적인 Mod Settings 토글을 관리한다.
 

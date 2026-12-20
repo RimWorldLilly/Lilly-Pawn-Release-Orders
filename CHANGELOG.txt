@@ -1,3 +1,11 @@
+v1.0.2
+- Fixed consecutive pawn releases overwriting earlier Rescue/Arrest orders when a colonist is still idle with queued work.
+- Append new orders to an existing JobQueue only after successful pre-toil reservations; retain TryTakeOrderedJob for an empty queue.
+- Prefer workers with fewer active/queued automatic pawn orders and include queued jobs in duplicate-target checks.
+- Updated README and AI handoff documentation.
+
+----------------------------------------
+
 v1.0.1
 - Initial project scaffold for RimWorld 1.7.
 - Detect pawns successfully dropped from a spawned building's ThingOwner.

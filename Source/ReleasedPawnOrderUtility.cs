@@ -45,7 +45,10 @@ namespace Lilly.PawnReleaseOrders
                 return;
             }
 
-            foreach (Pawn rescuer in GetAvailableWorkers(map))
+            // Prefer rescuers with fewer active/queued automatic pawn orders. This avoids
+            // sending every released pawn to the first colonist and spreads reservations
+            // across available workers.
+            foreach (Pawn rescuer in GetAvailableWorkers(map).OrderBy(CountPendingPawnOrders))
             {
                 if (!HealthAIUtility.CanRescueNow(rescuer, target, true) ||
                     !rescuer.CanReach(target, PathEndMode.OnCell, Danger.Deadly, false, false, TraverseMode.ByPawn) ||
@@ -67,7 +70,7 @@ namespace Lilly.PawnReleaseOrders
 
                 Job job = JobMaker.MakeJob(JobDefOf.Rescue, target, bed);
                 job.count = 1;
-                if (rescuer.jobs.TryTakeOrderedJob(job, new JobTag?(JobTag.Misc), true))
+                if (TryQueueJobPreservingExisting(rescuer, job))
                 {
                     return;
                 }
@@ -87,7 +90,7 @@ namespace Lilly.PawnReleaseOrders
                 return;
             }
 
-            foreach (Pawn arrestor in GetAvailableWorkers(map))
+            foreach (Pawn arrestor in GetAvailableWorkers(map).OrderBy(CountPendingPawnOrders))
             {
                 if (!target.CanBeArrestedBy(arrestor) ||
                     !arrestor.CanReach(target, PathEndMode.OnCell, Danger.Deadly, false, false, TraverseMode.ByPawn) ||
@@ -104,7 +107,7 @@ namespace Lilly.PawnReleaseOrders
 
                 Job job = JobMaker.MakeJob(JobDefOf.Arrest, target, prisonerBed);
                 job.count = 1;
-                if (arrestor.jobs.TryTakeOrderedJob(job, new JobTag?(JobTag.Misc), true))
+                if (TryQueueJobPreservingExisting(arrestor, job))
                 {
                     return;
                 }
@@ -119,6 +122,57 @@ namespace Lilly.PawnReleaseOrders
                 .ToList();
         }
 
+        /// <summary>
+        /// Counts an active or queued automatic rescue/arrest order. Assigning the next
+        /// released pawn to a less-loaded worker avoids repeatedly selecting the first colonist.
+        /// </summary>
+        private static int CountPendingPawnOrders(Pawn worker)
+        {
+            int count = 0;
+            if (worker.CurJobDef == JobDefOf.Rescue || worker.CurJobDef == JobDefOf.Arrest)
+            {
+                count++;
+            }
+
+            JobQueue queue = worker.jobs.jobQueue;
+            if (queue != null)
+            {
+                for (int i = 0; i < queue.Count; i++)
+                {
+                    Job queuedJob = queue[i]?.job;
+                    if (queuedJob != null &&
+                        (queuedJob.def == JobDefOf.Rescue || queuedJob.def == JobDefOf.Arrest))
+                    {
+                        count++;
+                    }
+                }
+            }
+
+            return count;
+        }
+
+        /// <summary>
+        /// TryTakeOrderedJob clears a pawn's queued jobs when its current job is idle,
+        /// even when requestQueueing is true. If this colonist already has queued work,
+        /// reserve the new job and append it directly so earlier rescue/arrest orders survive.
+        /// </summary>
+        private static bool TryQueueJobPreservingExisting(Pawn worker, Job job)
+        {
+            JobQueue queue = worker.jobs.jobQueue;
+            if (queue != null && queue.Count > 0)
+            {
+                if (!job.TryMakePreToilReservations(worker, true))
+                {
+                    return false;
+                }
+
+                queue.EnqueueLast(job, new JobTag?(JobTag.Misc));
+                return true;
+            }
+
+            return worker.jobs.TryTakeOrderedJob(job, new JobTag?(JobTag.Misc), true);
+        }
+
         private static bool HasActiveJobTargetingPawn(Map map, JobDef jobDef, Pawn target)
         {
             foreach (Pawn pawn in map.listerThings.AllThings.OfType<Pawn>().Where(p => p.Spawned && !p.Destroyed && p.Map == map))
@@ -126,6 +180,21 @@ namespace Lilly.PawnReleaseOrders
                 if (pawn.CurJobDef == jobDef && pawn.CurJob != null && pawn.CurJob.AnyTargetIs(target))
                 {
                     return true;
+                }
+
+                JobQueue queue = pawn.jobs.jobQueue;
+                if (queue == null)
+                {
+                    continue;
+                }
+
+                for (int i = 0; i < queue.Count; i++)
+                {
+                    Job queuedJob = queue[i]?.job;
+                    if (queuedJob != null && queuedJob.def == jobDef && queuedJob.AnyTargetIs(target))
+                    {
+                        return true;
+                    }
                 }
             }
 
