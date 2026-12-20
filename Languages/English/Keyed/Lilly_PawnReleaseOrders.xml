@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+  <Lilly_PRO_SettingsCategory>Automatic Pawn Rescue and Arrest</Lilly_PRO_SettingsCategory>
+  <Lilly_PRO_SettingsDescription>When a pawn is released onto the map from a pawn-holding building, automatically queue a vanilla Rescue or Arrest job when its normal conditions are met.</Lilly_PRO_SettingsDescription>
+  <Lilly_PRO_AutoRescue>Automatically rescue downed non-hostile pawns</Lilly_PRO_AutoRescue>
+  <Lilly_PRO_AutoRescueTooltip>Queues a Rescue job for pawns accepted by the vanilla manual rescue rules when a suitable bed is available.</Lilly_PRO_AutoRescueTooltip>
+  <Lilly_PRO_AutoArrest>Automatically arrest hostile pawns</Lilly_PRO_AutoArrest>
+  <Lilly_PRO_AutoArrestTooltip>Queues an Arrest job for hostile pawns accepted by vanilla arrest rules when a prisoner bed is available.</Lilly_PRO_AutoArrestTooltip>
+</LanguageData>

@@ -1,0 +1,6 @@
+v1.0.1
+- Initial project scaffold for RimWorld 1.7.
+- Detect pawns successfully dropped from a spawned building's ThingOwner.
+- Queue vanilla Rescue jobs for eligible downed non-hostile pawns and Arrest jobs for eligible hostile pawns.
+- Add independent settings for automatic Rescue and Arrest.
+- Add Korean and English translations, About description, README, and AI handoff guide.

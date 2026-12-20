@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+  <Lilly_PRO_SettingsCategory>폰 자동 구조·구속</Lilly_PRO_SettingsCategory>
+  <Lilly_PRO_SettingsDescription>폰을 보관하는 구조물에서 폰이 맵으로 배출되면 바닐라 작업 조건을 확인해 구조 또는 구속 작업을 자동으로 예약합니다.</Lilly_PRO_SettingsDescription>
+  <Lilly_PRO_AutoRescue>비적대 다운 폰 자동 구조</Lilly_PRO_AutoRescue>
+  <Lilly_PRO_AutoRescueTooltip>바닐라 수동 구조 조건을 만족하고 구조 가능한 침상이 있을 때 구조 작업을 정착민의 작업 대기열에 추가합니다.</Lilly_PRO_AutoRescueTooltip>
+  <Lilly_PRO_AutoArrest>적대 폰 자동 구속</Lilly_PRO_AutoArrest>
+  <Lilly_PRO_AutoArrestTooltip>바닐라 체포 조건을 만족하고 죄수 침상이 있을 때 구속 작업을 정착민의 작업 대기열에 추가합니다.</Lilly_PRO_AutoArrestTooltip>
+</LanguageData>

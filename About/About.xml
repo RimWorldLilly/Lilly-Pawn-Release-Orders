@@ -1,0 +1,51 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ModMetaData>
+  <name>Lilly Pawn Release Orders</name>
+  <packageId>lilly.pawnreleaseorders</packageId>
+  <author>Lilly</author>
+  <url>https://github.com/RimWorldLilly/Lilly-Pawn-Release-Orders</url>
+  <supportedVersions>
+    <li>1.7</li>
+  </supportedVersions>
+  <modDependencies>
+    <li>
+      <packageId>brrainz.harmony</packageId>
+      <displayName>Harmony</displayName>
+      <steamWorkshopUrl>steam://url/CommunityFilePage/2009463077</steamWorkshopUrl>
+      <downloadUrl>https://github.com/pardeike/HarmonyRimWorld/releases/latest</downloadUrl>
+    </li>
+  </modDependencies>
+  <loadAfter>
+    <li>brrainz.harmony</li>
+  </loadAfter>
+  <description><![CDATA[
+[한국어]
+동면관처럼 폰을 내부에 보관하는 구조물에서 폰이 맵으로 꺼내지면, 폰의 상태와 세력을 확인해 구조 또는 구속 작업을 자동으로 예약합니다.
+
+• 비적대 세력의 다운 폰: 바닐라 수동 구조 조건과 구조 가능한 침상을 확인한 뒤 구조 작업을 정착민 대기열에 추가합니다.
+• 적대 세력 폰: 바닐라 체포 가능 조건과 죄수 침상을 확인한 뒤 구속 작업을 정착민 대기열에 추가합니다.
+• 현재 진행 중인 정착민 작업을 강제로 중단하지 않습니다.
+• 설정에서 자동 구조와 자동 구속을 각각 끌 수 있습니다.
+• 폰을 보관한 건물의 내부 ThingOwner에서 실제로 맵에 배출되는 경우만 감지합니다. 일반 폰 생성, 소환, 인벤토리에서 꺼내기 등은 대상으로 삼지 않습니다.
+• 침상 또는 작업 가능한 정착민이 없거나 바닐라 조건을 만족하지 않으면 아무 작업도 예약하지 않습니다.
+
+필수 모드: Harmony
+지원 게임: RimWorld 1.7
+
+[English]
+Automatically queues a vanilla Rescue or Arrest job when a pawn is released onto the map from a pawn-holding building such as a cryptosleep casket.
+
+• Downed non-hostile pawns: checks vanilla manual Rescue eligibility and a suitable bed, then queues Rescue.
+• Hostile pawns: checks vanilla arrest eligibility and a prisoner bed, then queues Arrest.
+• Existing colonist work is queued around rather than forcibly interrupted.
+• Automatic Rescue and Arrest can be enabled or disabled separately in Mod Settings.
+• Only pawns dropped from a spawned building's ThingOwner are detected. Ordinary pawn generation, summoning, and removal from pawn inventories are ignored.
+• No job is queued when no suitable worker or bed is available, or when vanilla eligibility checks fail.
+
+Required mod: Harmony
+Supported game: RimWorld 1.7
+
+GitHub source: https://github.com/RimWorldLilly/Lilly-Pawn-Release-Orders
+  ]]></description>
+  <modVersion IgnoreIfNoMatchingField="True">1.0.1</modVersion>
+</ModMetaData>
