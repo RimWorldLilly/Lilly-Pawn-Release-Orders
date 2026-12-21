@@ -1,3 +1,6 @@
+v1.0.3
+- Update
+
 v1.0.2
 - Fixed consecutive pawn releases overwriting earlier Rescue/Arrest orders when a colonist is still idle with queued work.
 - Append new orders to an existing JobQueue only after successful pre-toil reservations; retain TryTakeOrderedJob for an empty queue.
